@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="translator-header">
+    <h1>Live Sign Language Translator</h1>
+    <a href="/" class="btn-back">Back</a>
+</header>
+
+<div class="main-container">
+
+    <div class="video-section">
+        <img src="{{ url_for('video_feed') }}" class="video-feed">
+    </div>
+
+    <div class="info-panel">
+        <h2>Prediction</h2>
+        <h3 id="prediction">---</h3>
+        <p id="confidence">Confidence: 0.00</p>
+
+        <div class="bar-container">
+            <div>HELLO</div>
+            <div class="bar"><div id="bar0"></div></div>
+        </div>
+
+        <div class="bar-container">
+            <div>NO</div>
+            <div class="bar"><div id="bar1"></div></div>
+        </div>
+
+        <div class="bar-container">
+            <div>YES</div>
+            <div class="bar"><div id="bar2"></div></div>
+        </div>
+
+        <div class="bar-container">
+            <div>HUNGRY</div>
+            <div class="bar"><div id="bar3"></div></div>
+        </div>
+
+        <div class="bar-container">
+            <div>PLEASE</div>
+            <div class="bar"><div id="bar4"></div></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+async function updateData() {
+    const response = await fetch("/prediction_data");
+    const data = await response.json();
+
+    document.getElementById("prediction").innerText = data.prediction;
+    document.getElementById("confidence").innerText =
+        "Confidence: " + data.confidence.toFixed(2);
+
+    data.probs.forEach((prob, i) => {
+        document.getElementById("bar" + i).style.width =
+            (prob * 100) + "%";
+    });
+}
+
+setInterval(updateData, 200);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI-Based Real-Time Sign Language Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>AI-Based Real-Time Sign Language Translator</h1>
+        <p class="tagline">Empowering Communication Through Artificial Intelligence</p>
+    </header>
+
+    <!-- HERO / WELCOME SECTION -->
+    <section class="welcome">
+        <h2>Welcome</h2>
+        <p>
+            This system uses Artificial Intelligence and Computer Vision to recognize hand gestures
+            and convert sign language into readable text in real-time.
+        </p>
+        <p>
+            The goal of this project is to enhance communication accessibility for individuals
+            with hearing and speech impairments.
+        </p>
+    </section>
+
+    <!-- LIVE CAMERA SECTION -->
+    <section class="live-section">
+        <h2>Live Sign Detection</h2>
+        <div class="video-container">
+            <img src="{{ url_for('video_feed') }}">
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+        <h2>About the Project</h2>
+        <p>
+            This AI-powered application uses MediaPipe for hand landmark detection
+            and an LSTM deep learning model trained using TensorFlow and Keras to
+            recognize dynamic sign language gestures such as HELLO, YES, and NO.
+        </p>
+        <p>
+            The system processes gesture sequences and provides smooth, real-time predictions.
+        </p>
+    </section>
+
+    <!-- PURPOSE SECTION -->
+    <section class="purpose">
+        <h2>Why This System Is Important</h2>
+        <ul>
+            <li>Improve accessibility</li>
+            <li>Promote inclusive communication</li>
+            <li>Assist in real-time translation</li>
+            <li>Support Sustainable Development Goal 10 – Reduced Inequalities</li>
+        </ul>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 AI-Based Real-Time Sign Language Translator</p>
+        <p>Developed by Vinosh J | B.Sc. Computer Science</p>
+        <p>Madras Christian College</p>
+        <p>Guided by: J. M. John Britto</p>
+        <p>SDG Focus: Reduced Inequalities (SDG 10)</p>
+    </footer>
+
+</body>
+</html>
